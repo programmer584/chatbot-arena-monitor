@@ -13,7 +13,7 @@ DISCORD_WEBHOOK_URL = os.environ.get("DISCORD_WEBHOOK_URL")
 # Default check every 4 hours (in seconds)
 CHECK_INTERVAL_SECONDS = int(os.environ.get("CHECK_INTERVAL_SECONDS", 4 * 60 * 60))
 STATE_FILE = "/app/data/last_top_model.txt" # Path inside the container
-
+ 
 # Discord Embed Configuration
 WEBHOOK_USERNAME = "Arena Monitor"
 WEBHOOK_AVATAR_URL = "https://cdn.iconscout.com/icon/free/png-256/free-notifications-1780874-1514189.png"
