@@ -13,8 +13,10 @@ This project monitors the [Chatbot Arena Leaderboard](https://openlm.ai/chatbot-
 
 The container is configured using environment variables:
 
-*   🔑 `DISCORD_WEBHOOK_URL` (Required): The URL of the Discord webhook to send notifications to.
-*   ⏱️ `CHECK_INTERVAL_SECONDS` (Optional): The interval in seconds between checks. Default: `14400` (4 hours).
+| Variable                   | Description                                                               | Default Value         |
+|----------------------------|---------------------------------------------------------------------------|-----------------------|
+| `DISCORD_WEBHOOK_URL`      | **(Required)** The URL of the Discord webhook to send notifications to.   | N/A                   |
+| `CHECK_INTERVAL_SECONDS`   | (Optional) The interval in seconds between checks.                        | `14400` (4 hours)     |
 
 ## 🚀 Deployment
 
@@ -82,24 +84,6 @@ Portainer will download the image and start the container. The status is stored 
 4.  **✏️ Adjust:**
     *   **Replace `'YOUR_DISCORD_WEBHOOK_URL_HERE'`** with your actual webhook URL.
     *   Optionally modify `CHECK_INTERVAL_SECONDS` or remove the line to use the default (4 hours).
-
-**Explanation of the command:**
-
-*   `docker run -d`: Starts the container in detached mode (in the background).
-*   `--name chatbot-arena-monitor`: Gives the container a recognizable name.
-*   `--restart unless-stopped`: Ensures the container restarts automatically unless stopped manually.
-*   `-e DISCORD_WEBHOOK_URL='...'`: Sets the environment variable for the webhook.
-*   `-e CHECK_INTERVAL_SECONDS='...'` (Optional): Sets the check interval.
-*   `-v chatbot-state:/app/data`: Creates or uses a Docker named volume called `chatbot-state` and mounts it to `/app/data` inside the container. This is where the `last_top_model.txt` file is stored.
-*   `ghcr.io/programmer584/chatbot-arena-monitor:latest`: Specifies the Docker image to download and run.
-
-**🛠️ Container Management (CLI):**
-
-*   📜 **View logs:** `docker logs chatbot-arena-monitor` (use `-f` to follow live)
-*   ⏹️ **Stop:** `docker stop chatbot-arena-monitor`
-*   ▶️ **Start:** `docker start chatbot-arena-monitor`
-*   🗑️ **Remove (container):** `docker rm -f chatbot-arena-monitor` (stops and deletes the container, volume remains)
-*   💾 **Remove (volume):** `docker volume rm chatbot-state` (only if you no longer need the status)
 
 ## ©️ License
 
