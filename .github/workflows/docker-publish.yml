@@ -5,6 +5,11 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  schedule:
+    # Elke maandag 03:00 UTC: volledige herbouw zodat de Python-basis
+    # en de pip-dependencies automatisch de nieuwste securityfixes krijgen.
+    - cron: '0 3 * * 1'
+  workflow_dispatch:   # handmatig kunnen starten
 
 jobs:
   build-and-push:
@@ -45,6 +50,9 @@ jobs:
         context: .
         file: ./Dockerfile
         push: ${{ github.event_name != 'pull_request' }}
+        # Bij de wekelijkse schedule volledig schoon bouwen (geen cache),
+        # zodat ook de nieuwste pip-pakketten binnenkomen.
+        no-cache: ${{ github.event_name == 'schedule' }}
         tags: ${{ steps.meta.outputs.tags }}
         labels: ${{ steps.meta.outputs.labels }}
         cache-from: type=gha

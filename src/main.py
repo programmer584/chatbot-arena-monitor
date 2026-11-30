@@ -4,7 +4,7 @@ import time
 import os
 import logging
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 
 # Config
 URL = "https://openlm.ai/chatbot-arena/"
@@ -145,7 +145,7 @@ def send_discord_notification(notification_type, **kwargs):
     embed = {
         "color": EMBED_COLOR_DECIMAL,
         "thumbnail": {"url": EMBED_THUMBNAIL_URL},
-        "timestamp": datetime.utcnow().isoformat()
+        "timestamp": datetime.now(timezone.utc).isoformat()
     }
 
     if notification_type == 'change':
