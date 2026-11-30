@@ -1,0 +1,30 @@
+name: Keepalive
+
+# GitHub schakelt scheduled workflows in publieke repo's automatisch uit na
+# 60 dagen zonder repo-activiteit (een scheduled run telt NIET mee). Deze
+# workflow maakt maandelijks een kleine commit, zodat de wekelijkse rebuild
+# blijft draaien zonder dat je zelf iets moet doen.
+
+on:
+  schedule:
+    - cron: '0 4 1 * *'   # 1e van de maand, 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Kleine commit om het repo actief te houden
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/keepalive.txt
+          git add .github/keepalive.txt
+          git commit -m "chore: keepalive $(date -u +%Y-%m-%d)"
+          git push
